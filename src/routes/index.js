@@ -8,6 +8,8 @@ router.get('/', (req, res) => res.json({ status: 'ok' }));
 router.post('/auth/register', h(A.register));
 router.post('/auth/login', h(A.login));
 router.post('/auth/google', h(A.google));
+router.post('/auth/verify', h(A.verify));
+router.post('/auth/resend', h(A.resend));
 router.get('/me', auth, M.show);
 router.get('/google/connect', auth, G.connect);
 router.get('/google/callback', h(G.callback));

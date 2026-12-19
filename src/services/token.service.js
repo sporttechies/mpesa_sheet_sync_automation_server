@@ -7,5 +7,5 @@ exports.verifyState = s => jwt.verify(s, jwtSecret).uid;
 exports.signAdmin = id => jwt.sign({ role: 'admin', aid: id }, jwtSecret, { expiresIn: '12h' });
 exports.verifyAdminToken = t => { const p = jwt.verify(t, jwtSecret); if (p.role !== 'admin' || !p.aid) throw new Error('not admin'); return p; };
 // Short-lived, single-purpose link for downloading an export in the phone's browser
-exports.signExport = (uid, f) => jwt.sign({ uid, f, kind: 'export' }, jwtSecret, { expiresIn: '5m' });
+exports.signExport = (uid, f, from, to) => jwt.sign({ uid, f, from, to, kind: 'export' }, jwtSecret, { expiresIn: '5m' });
 exports.verifyExport = t => { const p = jwt.verify(t, jwtSecret); if (p.kind !== 'export') throw new Error('bad token'); return p; };
