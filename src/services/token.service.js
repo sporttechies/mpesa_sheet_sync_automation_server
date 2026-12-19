@@ -4,3 +4,5 @@ exports.signSession = u => jwt.sign({ uid: u.id, did: u.device_id }, jwtSecret, 
 exports.verifySession = t => jwt.verify(t, jwtSecret);
 exports.signState = uid => jwt.sign({ uid }, jwtSecret, { expiresIn: '10m' });
 exports.verifyState = s => jwt.verify(s, jwtSecret).uid;
+exports.signAdmin = id => jwt.sign({ role: 'admin', aid: id }, jwtSecret, { expiresIn: '12h' });
+exports.verifyAdminToken = t => { const p = jwt.verify(t, jwtSecret); if (p.role !== 'admin' || !p.aid) throw new Error('not admin'); return p; };

@@ -12,4 +12,5 @@ router.get('/google/connect', auth, G.connect);
 router.get('/google/callback', h(G.callback));
 router.post('/transactions', auth, h(T.create));
 router.get('/transactions', auth, h(T.list));
+router.use('/admin', require('./admin.routes'));
 module.exports = router;
