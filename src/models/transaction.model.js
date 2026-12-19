@@ -11,3 +11,4 @@ module.exports = {
   listForUser: async userId => (await db.query('select code,tx_date,tx_time,amount,name,phone,status from transactions where user_id=$1 order by created_at desc limit 100', [userId])).rows,
   saveUnparsed: (userId, body) => db.query('insert into unparsed_messages(user_id,body) values($1,$2)', [userId, body]),
 };
+module.exports.listAll = async userId => (await db.query('select code,tx_date,tx_time,amount,name,phone,status from transactions where user_id=$1 order by created_at desc limit 20000', [userId])).rows;

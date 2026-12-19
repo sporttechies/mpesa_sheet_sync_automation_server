@@ -25,3 +25,5 @@ exports.appendRow = (user, row) => {
   return google.sheets({ version: 'v4', auth: c }).spreadsheets.values.append({ spreadsheetId: user.sheet_id,
     range: 'Transactions!A1', valueInputOption: 'RAW', requestBody: { values: [row] } });
 };
+
+exports.verifyIdToken = idToken => client().verifyIdToken({ idToken, audience: env.google.clientId });
